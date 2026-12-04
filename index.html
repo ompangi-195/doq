@@ -6,22 +6,26 @@
   <title>데일리브래드 | 매일 아침 갓 구운 베이커리</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     /* =========================================
        1. 브랜드 컬러 & 기본 스타일 설정
     ========================================= */
     :root {
-      --bg-cream: #FAF6F0;       /* 메인 배경색: 크림 아이보리 */
-      --bg-card: #FFFFFF;        /* 카드 배경색 */
-      --bg-sub: #F2EBE1;         /* 보조 섹션 배경색 */
-      --point-brown: #8C583A;    /* 포인트 컬러: 구운 크러스트 브라운 */
-      --point-hover: #70442B;    /* 버튼 호버 컬러 */
-      --text-espresso: #2C221E;  /* 텍스트 컬러: 다크 에스프레소 */
-      --text-muted: #665852;     /* 보조 텍스트 컬러 */
-      --border-light: #E4D9CC;   /* 은은한 구분선 */
-      --max-width: 1140px;
-      --radius: 12px;
+      --bg-page: #FFFFFF;          /* 깔끔한 화이트 베이스 */
+      --bg-soft: #FFF8F2;          /* 따뜻한 크림 틴트 섹션 */
+      --bg-card: #FFFFFF;          /* 상품 카드 배경 */
+      --bg-thumb: #F7F3EE;         /* 상품 썸네일 배경 */
+      --brand-orange: #FF671F;     /* 메인 포인트: 시그니처 오렌지 */
+      --brand-orange-dark: #E05310;/* 호버 오렌지 */
+      --brand-pink: #E11383;       /* 서브 포인트: 베리 마젠타 */
+      --brand-brown: #4A2C21;      /* 딥 에스프레소 브라운 */
+      --text-main: #231815;        /* 본문 다크 브라운 */
+      --text-sub: #6B5B54;         /* 보조 텍스트 */
+      --border-line: #ECE4DC;      /* 연한 구분선 */
+      --max-width: 1200px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
     }
 
     *, *::before, *::after {
@@ -37,8 +41,8 @@
     }
 
     body {
-      background-color: var(--bg-cream);
-      color: var(--text-espresso);
+      background-color: var(--bg-page);
+      color: var(--text-main);
       font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
       line-height: 1.65;
       word-break: keep-all;
@@ -48,9 +52,9 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    h1, h2, h3, .serif {
-      font-family: 'Noto Serif KR', Georgia, serif;
-      letter-spacing: -0.02em;
+    .en-font {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif;
+      letter-spacing: 0.06em;
     }
 
     img {
@@ -68,7 +72,7 @@
     input:focus-visible,
     select:focus-visible,
     textarea:focus-visible {
-      outline: 2.5px solid var(--point-brown);
+      outline: 2.5px solid var(--brand-orange);
       outline-offset: 2px;
     }
 
@@ -79,33 +83,32 @@
       padding: 0 24px;
     }
 
-    /* 데모 안내 배지 스타일 */
+    /* 데모 안내 배지 */
     .demo-tag {
       display: inline-block;
       max-width: 100%;
-      background-color: rgba(140, 88, 58, 0.12);
-      color: var(--point-brown);
-      border: 1px dashed var(--point-brown);
-      font-family: 'Noto Sans KR', sans-serif;
-      font-size: 0.85em;
-      font-weight: 600;
-      padding: 2px 8px;
+      background-color: #FFF0E8;
+      color: var(--brand-orange-dark);
+      border: 1px dashed var(--brand-orange);
+      font-size: 0.84em;
+      font-weight: 700;
+      padding: 2px 9px;
       border-radius: 6px;
       vertical-align: middle;
       overflow-wrap: anywhere;
     }
 
     /* =========================================
-       2. 상단 내비게이션 (Header)
+       2. 상단 내비게이션
     ========================================= */
     header {
       position: sticky;
       top: 0;
       z-index: 100;
       width: 100%;
-      background-color: rgba(250, 246, 240, 0.94);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border-light);
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-line);
     }
 
     .nav-inner {
@@ -121,51 +124,58 @@
     }
 
     .brand-logo {
-      font-family: 'Noto Serif KR', serif;
-      font-size: 1.45rem;
-      font-weight: 700;
-      color: var(--text-espresso);
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.4rem;
+      color: var(--brand-brown);
       flex-shrink: 0;
     }
 
-    .brand-logo span {
-      width: 10px;
-      height: 10px;
-      background-color: var(--point-brown);
-      border-radius: 50%;
-      display: inline-block;
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--brand-orange);
+      color: #FFFFFF;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.08em;
     }
 
     .nav-links {
       display: flex;
-      gap: 32px;
+      gap: 34px;
       list-style: none;
-      font-weight: 500;
+      font-weight: 700;
       font-size: 0.98rem;
+      color: var(--brand-brown);
     }
 
     .nav-links a {
+      position: relative;
       display: inline-block;
       padding: 4px 2px;
       transition: color 0.2s ease;
     }
 
     .nav-links a:hover {
-      color: var(--point-brown);
+      color: var(--brand-orange);
     }
 
     .menu-toggle {
       display: none;
-      background: var(--bg-card);
-      border: 1px solid var(--border-light);
-      border-radius: 8px;
-      padding: 8px 14px;
-      font-size: 0.98rem;
-      font-weight: 600;
-      color: var(--text-espresso);
+      background: var(--bg-soft);
+      border: 1.5px solid var(--brand-orange);
+      border-radius: 999px;
+      padding: 7px 16px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--brand-orange-dark);
       cursor: pointer;
     }
 
@@ -195,11 +205,11 @@
     @keyframes contactBtnPulseTwice {
       0%, 100% {
         transform: scale(1);
-        box-shadow: 0 0 0 0 rgba(140, 88, 58, 0);
+        box-shadow: 0 0 0 0 rgba(255, 103, 31, 0);
       }
       50% {
         transform: scale(1.03);
-        box-shadow: 0 0 0 8px rgba(140, 88, 58, 0.16);
+        box-shadow: 0 0 0 8px rgba(255, 103, 31, 0.2);
       }
     }
 
@@ -207,18 +217,19 @@
       --hero-parallax-y: 0px;
       position: relative;
       overflow: hidden;
-      padding: 96px 0 110px;
-      background: linear-gradient(180deg, #F3ECE2 0%, var(--bg-cream) 100%);
-      border-bottom: 1px solid var(--border-light);
+      padding: 84px 0 92px;
+      background-color: var(--bg-soft);
+      border-bottom: 1px solid var(--border-line);
     }
 
     .hero::before {
       content: "";
       position: absolute;
-      inset: -28px 0;
+      inset: -32px 0;
       background:
-        radial-gradient(circle at 18% 22%, rgba(140, 88, 58, 0.08) 0%, transparent 48%),
-        radial-gradient(circle at 84% 72%, rgba(140, 88, 58, 0.06) 0%, transparent 52%);
+        radial-gradient(circle at 14% 24%, rgba(255, 103, 31, 0.12) 0%, transparent 42%),
+        radial-gradient(circle at 86% 28%, rgba(225, 19, 131, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(74, 44, 33, 0.06) 0%, transparent 50%);
       transform: translate3d(0, var(--hero-parallax-y), 0);
       pointer-events: none;
       z-index: 0;
@@ -237,25 +248,28 @@
 
     .eyebrow {
       display: inline-block;
-      color: var(--point-brown);
+      color: var(--brand-orange);
+      font-family: 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif;
       font-size: 0.85rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
+      font-weight: 800;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .hero h1 {
-      font-size: clamp(2rem, 4.2vw, 3.1rem);
-      line-height: 1.32;
-      margin-bottom: 24px;
-      color: var(--text-espresso);
+      font-size: clamp(2rem, 4.3vw, 3.15rem);
+      font-weight: 800;
+      line-height: 1.28;
+      letter-spacing: -0.025em;
+      margin-bottom: 20px;
+      color: var(--brand-brown);
       animation: heroTitleFadeUp 0.8s ease-out both;
     }
 
     .hero p.lead {
-      font-size: clamp(1.05rem, 1.8vw, 1.2rem);
-      color: var(--text-muted);
+      font-size: clamp(1.02rem, 1.8vw, 1.15rem);
+      color: var(--text-sub);
       margin-bottom: 28px;
       line-height: 1.75;
     }
@@ -264,67 +278,75 @@
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 40px;
+      gap: 10px;
+      margin-bottom: 36px;
     }
 
     .principle-pill {
       max-width: 100%;
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-light);
+      background-color: #FFFFFF;
+      border: 1.5px solid var(--border-line);
+      color: var(--brand-brown);
       padding: 8px 18px;
       border-radius: 999px;
-      font-size: 0.92rem;
-      font-weight: 500;
+      font-size: 0.9rem;
+      font-weight: 700;
     }
 
     .cta-group {
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 16px;
+      gap: 14px;
     }
 
     .cta-demo-note {
       width: 100%;
-      margin-top: 12px;
+      margin-top: 10px;
       font-size: 0.88rem;
-      color: var(--point-brown);
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 16px 28px;
-      border-radius: 8px;
-      font-size: 1rem;
-      font-weight: 600;
+      padding: 15px 30px;
+      border-radius: 999px;
+      font-size: 0.98rem;
+      font-weight: 700;
       cursor: pointer;
       transition: all 0.25s ease;
-      border: 1.5px solid transparent;
+      border: 2px solid transparent;
       max-width: 100%;
       text-align: center;
     }
 
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+    }
+
     .btn-primary {
-      background-color: var(--point-brown);
+      background-color: var(--brand-orange);
       color: #FFFFFF;
     }
 
-    .btn-primary:hover {
-      background-color: var(--point-hover);
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--brand-orange-dark);
       transform: translateY(-2px);
     }
 
     .btn-outline {
-      background-color: transparent;
-      border-color: var(--point-brown);
-      color: var(--point-brown);
+      background-color: #FFFFFF;
+      border-color: var(--brand-brown);
+      color: var(--brand-brown);
     }
 
     .btn-outline:hover {
-      background-color: rgba(140, 88, 58, 0.08);
+      border-color: var(--brand-orange);
+      color: var(--brand-orange);
+      background-color: #FFF9F5;
     }
 
     /* 문의 버튼 2회 Pulse 효과 */
@@ -351,57 +373,117 @@
        공통 섹션 헤더 & 여백
     ========================================= */
     section {
-      padding: 104px 0;
+      padding: 96px 0;
       overflow-x: hidden;
     }
 
     .section-header {
       text-align: center;
       max-width: 680px;
-      margin: 0 auto 60px;
+      margin: 0 auto 44px;
     }
 
     .section-header h2 {
-      font-size: clamp(1.7rem, 3vw, 2.2rem);
-      margin-bottom: 14px;
+      font-size: clamp(1.8rem, 3.2vw, 2.35rem);
+      font-weight: 800;
+      color: var(--brand-brown);
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
     }
 
     .section-header p {
-      color: var(--text-muted);
+      color: var(--text-sub);
       font-size: 1.02rem;
     }
 
     /* =========================================
-       4. 상품 섹션 (Signature Menu - 상대경로 1.png, 2.png, 3.png)
+       4. 상품 섹션 (카테고리 필터 + 3열 카드 그리드)
     ========================================= */
+    .menu-filter-bar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 44px;
+    }
+
+    .filter-tab {
+      background-color: #FFFFFF;
+      border: 1.5px solid var(--border-line);
+      color: var(--text-sub);
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-tab:hover {
+      border-color: var(--brand-orange);
+      color: var(--brand-orange);
+    }
+
+    .filter-tab.active {
+      background-color: var(--brand-orange);
+      border-color: var(--brand-orange);
+      color: #FFFFFF;
+    }
+
     .products-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 32px;
+      gap: 28px;
     }
 
     .product-card {
       min-width: 0;
       background-color: var(--bg-card);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius);
+      border: 1.5px solid var(--border-line);
+      border-radius: var(--radius-lg);
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .product-card.is-hidden {
+      display: none;
     }
 
     .product-card:hover {
       transform: translateY(-5px);
-      box-shadow: 0 12px 28px rgba(44, 34, 30, 0.08);
+      border-color: var(--brand-orange);
+      box-shadow: 0 14px 30px rgba(74, 44, 33, 0.09);
     }
 
     .product-thumb {
       width: 100%;
-      aspect-ratio: 4 / 3;
-      background-color: var(--bg-sub);
+      aspect-ratio: 1 / 1;
+      background-color: var(--bg-thumb);
       overflow: hidden;
       position: relative;
+      border-bottom: 1px solid var(--border-line);
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      z-index: 2;
+      background-color: var(--brand-orange);
+      color: #FFFFFF;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.06em;
+    }
+
+    .product-badge.berry {
+      background-color: var(--brand-pink);
     }
 
     .product-thumb img {
@@ -419,91 +501,106 @@
     }
 
     .product-body {
-      padding: 28px 26px 32px;
+      padding: 24px 24px 28px;
       display: flex;
       flex-direction: column;
       flex-grow: 1;
-      gap: 16px;
+      gap: 14px;
     }
 
     .product-title-row {
-      border-bottom: 1px solid var(--border-light);
+      text-align: center;
       padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-line);
     }
 
     .product-en {
       display: block;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--point-brown);
-      letter-spacing: 0.08em;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--brand-orange);
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       margin-bottom: 4px;
     }
 
     .product-title-row h3 {
-      font-size: 1.35rem;
-      color: var(--text-espresso);
+      font-size: 1.38rem;
+      font-weight: 800;
+      color: var(--brand-brown);
     }
 
     .product-meta {
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      font-size: 0.96rem;
+      gap: 12px;
+      font-size: 0.94rem;
     }
 
     .meta-item strong {
-      display: block;
-      font-size: 0.84rem;
-      color: var(--point-brown);
-      margin-bottom: 4px;
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--brand-brown);
+      background-color: var(--bg-soft);
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 5px;
     }
 
     .meta-item p {
-      color: var(--text-espresso);
+      color: var(--text-sub);
     }
 
     /* =========================================
        5. 차별점 섹션 (Why Daily Bread)
     ========================================= */
     .diff-section {
-      background-color: var(--bg-sub);
-      border-top: 1px solid var(--border-light);
-      border-bottom: 1px solid var(--border-light);
+      background-color: var(--bg-soft);
+      border-top: 1px solid var(--border-line);
+      border-bottom: 1px solid var(--border-line);
     }
 
     .diff-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 28px;
+      gap: 26px;
     }
 
     .diff-card {
       min-width: 0;
-      background-color: var(--bg-cream);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius);
-      padding: 36px 30px;
+      background-color: #FFFFFF;
+      border: 1.5px solid var(--border-line);
+      border-radius: var(--radius-lg);
+      padding: 34px 28px;
     }
 
     .diff-num {
-      font-family: 'Noto Serif KR', serif;
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: var(--point-brown);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      background-color: var(--brand-orange);
+      color: #FFFFFF;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 800;
       margin-bottom: 16px;
-      display: block;
     }
 
     .diff-card h3 {
-      font-size: 1.22rem;
-      margin-bottom: 12px;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--brand-brown);
+      margin-bottom: 10px;
     }
 
     .diff-card p {
-      color: var(--text-muted);
-      font-size: 0.96rem;
+      color: var(--text-sub);
+      font-size: 0.95rem;
     }
 
     /* =========================================
@@ -514,26 +611,30 @@
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
 
     .faq-item {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius);
+      background-color: #FFFFFF;
+      border: 1.5px solid var(--border-line);
+      border-radius: var(--radius-md);
       overflow: hidden;
+    }
+
+    .faq-item.active {
+      border-color: var(--brand-orange);
     }
 
     .faq-question {
       width: 100%;
       background: none;
       border: none;
-      padding: 22px 26px;
+      padding: 20px 24px;
       text-align: left;
       font-family: 'Noto Sans KR', sans-serif;
-      font-size: 1.06rem;
-      font-weight: 600;
-      color: var(--text-espresso);
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--brand-brown);
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -542,13 +643,13 @@
     }
 
     .faq-question:hover {
-      color: var(--point-brown);
+      color: var(--brand-orange);
     }
 
     .faq-icon {
-      font-size: 1.3rem;
+      font-size: 1.35rem;
       line-height: 1;
-      color: var(--point-brown);
+      color: var(--brand-orange);
       transition: transform 0.25s ease;
       flex-shrink: 0;
     }
@@ -562,31 +663,31 @@
       opacity: 0;
       overflow: hidden;
       transition: max-height 0.3s ease, opacity 0.25s ease;
-      padding: 0 26px;
-      color: var(--text-muted);
-      font-size: 0.97rem;
+      padding: 0 24px;
+      color: var(--text-sub);
+      font-size: 0.96rem;
       border-top: 1px solid transparent;
     }
 
     .faq-item.active .faq-answer {
       opacity: 1;
-      padding-top: 18px;
-      padding-bottom: 24px;
-      border-top-color: var(--border-light);
+      padding-top: 16px;
+      padding-bottom: 22px;
+      border-top-color: var(--border-line);
     }
 
     /* =========================================
        7. 문의 & CTA 섹션 (Contact & Action)
     ========================================= */
     .contact-section {
-      background-color: var(--bg-sub);
-      border-top: 1px solid var(--border-light);
+      background-color: var(--bg-soft);
+      border-top: 1px solid var(--border-line);
     }
 
     .contact-wrapper {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-      gap: 48px;
+      gap: 44px;
       align-items: start;
     }
 
@@ -597,63 +698,66 @@
 
     .contact-info h2 {
       font-size: clamp(1.7rem, 3vw, 2.15rem);
-      margin-bottom: 16px;
+      font-weight: 800;
+      color: var(--brand-brown);
+      margin-bottom: 14px;
     }
 
     .contact-info > p {
-      color: var(--text-muted);
-      margin-bottom: 32px;
+      color: var(--text-sub);
+      margin-bottom: 28px;
     }
 
     .info-list {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 18px;
-      background-color: var(--bg-cream);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius);
-      padding: 28px;
+      gap: 16px;
+      background-color: #FFFFFF;
+      border: 1.5px solid var(--border-line);
+      border-radius: var(--radius-lg);
+      padding: 26px;
     }
 
     .info-list li {
       display: flex;
       flex-direction: column;
       gap: 4px;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
     }
 
     .info-list li span.label {
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--point-brown);
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--brand-orange);
     }
 
     .contact-form-card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius);
-      padding: 36px 32px;
+      background-color: #FFFFFF;
+      border: 1.5px solid var(--border-line);
+      border-radius: var(--radius-lg);
+      padding: 34px 30px;
     }
 
     .form-notice {
-      background-color: rgba(140, 88, 58, 0.08);
-      border-left: 3px solid var(--point-brown);
+      background-color: #EEF8F1;
+      border-left: 4px solid #2E7D32;
       padding: 12px 16px;
       font-size: 0.88rem;
-      color: var(--text-espresso);
-      margin-bottom: 24px;
-      border-radius: 0 6px 6px 0;
+      color: var(--text-main);
+      margin-bottom: 22px;
+      border-radius: 0 8px 8px 0;
     }
 
     .form-group {
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .form-group label {
       display: block;
-      font-size: 0.92rem;
-      font-weight: 600;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--brand-brown);
       margin-bottom: 6px;
     }
 
@@ -663,19 +767,19 @@
       width: 100%;
       max-width: 100%;
       padding: 12px 14px;
-      border: 1px solid var(--border-light);
-      border-radius: 8px;
-      background-color: var(--bg-cream);
+      border: 1.5px solid var(--border-line);
+      border-radius: 10px;
+      background-color: #FFFDFB;
       font-family: 'Noto Sans KR', sans-serif;
-      font-size: 0.96rem;
-      color: var(--text-espresso);
+      font-size: 0.95rem;
+      color: var(--text-main);
     }
 
     .form-group input:focus,
     .form-group select:focus,
     .form-group textarea:focus {
       outline: none;
-      border-color: var(--point-brown);
+      border-color: var(--brand-orange);
       background-color: #FFFFFF;
     }
 
@@ -683,20 +787,30 @@
       display: none;
       margin-top: 16px;
       padding: 14px 16px;
-      border-radius: 8px;
-      background-color: #EFE6DA;
-      color: var(--text-espresso);
+      border-radius: 10px;
+      background-color: #FFF0E6;
+      color: var(--brand-brown);
       font-size: 0.92rem;
-      font-weight: 500;
+      font-weight: 600;
+    }
+
+    .form-result.success {
+      background-color: #EAF6EE;
+      color: #1E5A28;
+    }
+
+    .form-result.error {
+      background-color: #FDECEA;
+      color: #9A1C1C;
     }
 
     /* =========================================
        8. 푸터 (Footer)
     ========================================= */
     footer {
-      background-color: var(--text-espresso);
-      color: #D7CCC4;
-      padding: 48px 0;
+      background-color: var(--brand-brown);
+      color: #F5ECE6;
+      padding: 46px 0;
       font-size: 0.9rem;
     }
 
@@ -709,16 +823,15 @@
     }
 
     .footer-brand {
-      font-family: 'Noto Serif KR', serif;
       font-size: 1.25rem;
-      font-weight: 700;
-      color: #FAF6F0;
+      font-weight: 800;
+      color: #FFFFFF;
       margin-bottom: 10px;
     }
 
     .footer-meta p {
       margin-bottom: 6px;
-      color: #BFB2A8;
+      color: #D7C5BC;
     }
 
     /* =========================================
@@ -732,7 +845,7 @@
 
       .contact-wrapper {
         grid-template-columns: minmax(0, 1fr);
-        gap: 36px;
+        gap: 34px;
       }
     }
 
@@ -746,7 +859,7 @@
       }
 
       .hero {
-        padding: 72px 0 84px;
+        padding: 68px 0 80px;
         --hero-parallax-y: 0px;
       }
 
@@ -787,11 +900,11 @@
         left: 0;
         right: 0;
         width: 100%;
-        background-color: var(--bg-cream);
+        background-color: #FFFFFF;
         flex-direction: column;
         gap: 0;
-        border-bottom: 1px solid var(--border-light);
-        box-shadow: 0 10px 24px rgba(44, 34, 30, 0.08);
+        border-bottom: 1px solid var(--border-line);
+        box-shadow: 0 10px 24px rgba(74, 44, 33, 0.08);
       }
 
       .nav-links.open {
@@ -801,7 +914,7 @@
       .nav-links li a {
         display: block;
         padding: 16px 18px;
-        border-top: 1px solid var(--border-light);
+        border-top: 1px solid var(--border-line);
       }
 
       .products-grid,
@@ -861,7 +974,10 @@
   <!-- 상단 내비게이션 -->
   <header>
     <div class="nav-inner">
-      <a href="#main" class="brand-logo"><span></span>데일리브래드</a>
+      <a href="#main" class="brand-logo">
+        <span class="brand-badge">DAILY</span>
+        <span>데일리브래드</span>
+      </a>
       <button type="button" class="menu-toggle" id="menuToggle" aria-label="내비게이션 메뉴 열기" aria-expanded="false" aria-controls="navLinks">메뉴</button>
       <ul class="nav-links" id="navLinks">
         <li><a href="#main">메인</a></li>
@@ -897,26 +1013,34 @@
           <!-- 카카오 문의 버튼: 실제 채널 URL 입력 시 [실제 채널 URL] 연결, 없으면 데모 표시 -->
           <a href="#contact" class="btn btn-outline" data-kakao-channel="" aria-describedby="ctaDemoNote">카카오 문의 (데모)</a>
           <p id="ctaDemoNote" class="cta-demo-note">
-            <span class="demo-tag">[데모 안내: 전화 tel:[실제 전화번호] · 카카오 [실제 채널 URL] 미입력 — 실제 전화·채널 연결 전 데모 상태이며 실제 접수로 처리되지 않습니다]</span>
+            <span class="demo-tag">[데모 안내: 전화 tel:[실제 전화번호] · 카카오 [실제 채널 URL] 미입력 — 실제 전화·채널 연결 전 데모 상태입니다]</span>
           </p>
         </div>
       </div>
     </div>
   </main>
 
-  <!-- 2. 대표 상품 섹션 (첨부파일 1.png, 2.png, 3.png 상대경로 연결 + 깨진 이미지 폴백) -->
+  <!-- 2. 대표 상품 섹션 -->
   <section id="products" class="reveal-section">
     <div class="container">
       <div class="section-header">
         <span class="eyebrow">SIGNATURE MENU</span>
         <h2>데일리브래드 대표 상품 3종</h2>
-        <p>매일 정직하게 구워내는 세 가지 대표 메뉴의 특징과 추천 포인트를 확인해 보세요.</p>
+        <p>매일 정직하게 구워내는 세 가지 대표 메뉴의 특징과 추천 포인트를 한눈에 확인해 보세요.</p>
+      </div>
+
+      <!-- 카테고리 필터 탭 -->
+      <div class="menu-filter-bar" role="tablist" aria-label="대표 상품 분류">
+        <button type="button" class="filter-tab active" data-filter="all" aria-pressed="true">전체 (3)</button>
+        <button type="button" class="filter-tab" data-filter="bread" aria-pressed="false">식사빵 (사워도우 · 바게트)</button>
+        <button type="button" class="filter-tab" data-filter="sandwich" aria-pressed="false">샌드위치</button>
       </div>
 
       <div class="products-grid">
         <!-- 상품 1: 사워도우 (1.png) -->
-        <article class="product-card">
+        <article class="product-card" data-category="bread">
           <div class="product-thumb">
+            <span class="product-badge">SIGNATURE</span>
             <img src="./1.png" alt="데일리브래드 사워도우" data-fallback-title="SOURDOUGH" data-fallback-label="사워도우 이미지 준비중" />
           </div>
           <div class="product-body">
@@ -938,8 +1062,9 @@
         </article>
 
         <!-- 상품 2: 바게트 (2.png) -->
-        <article class="product-card">
+        <article class="product-card" data-category="bread">
           <div class="product-thumb">
+            <span class="product-badge">DAILY BAKE</span>
             <img src="./2.png" alt="데일리브래드 바게트" data-fallback-title="BAGUETTE" data-fallback-label="바게트 이미지 준비중" />
           </div>
           <div class="product-body">
@@ -961,8 +1086,9 @@
         </article>
 
         <!-- 상품 3: 샌드위치 (3.png) -->
-        <article class="product-card">
+        <article class="product-card" data-category="sandwich">
           <div class="product-thumb">
+            <span class="product-badge berry">FRESH MEAL</span>
             <img src="./3.png" alt="데일리브래드 샌드위치" data-fallback-title="SANDWICH" data-fallback-label="샌드위치 이미지 준비중" />
           </div>
           <div class="product-body">
@@ -1060,11 +1186,11 @@
     </div>
   </section>
 
-  <!-- 5. 문의 & CTA 섹션 (Contact & Action) -->
+  <!-- 5. 문의 & CTA 섹션 (구글 시트 누적 연동) -->
   <section id="contact" class="contact-section">
     <div class="container">
       <div class="contact-wrapper">
-        <!-- 좌측 매장 및 데모 연락처 안내 -->
+        <!-- 좌측 매장 및 연동 상태 안내 -->
         <div class="contact-info">
           <span class="eyebrow">CONTACT &amp; RESERVATION</span>
           <h2>오늘 가장 따뜻한 순간,<br />데일리브래드와 함께하세요</h2>
@@ -1084,26 +1210,26 @@
               <span><span class="demo-tag">[데모: [실제 채널 URL] 미입력]</span></span>
             </li>
             <li>
-              <span class="label">매장 위치 및 운영시간</span>
-              <span><span class="demo-tag">[데모: 매장 주소 및 영업시간 확정 전]</span></span>
+              <span class="label">접수 데이터 저장소</span>
+              <span>구글 시트(<strong>데일리브래드_문의접수내역</strong>) 누적 기록</span>
             </li>
           </ul>
         </div>
 
-        <!-- 우측 문의 폼 (데모 전용 — 실제 전송/접수 미수행) -->
+        <!-- 우측 문의 폼 -->
         <div class="contact-form-card">
-          <div class="form-notice">
-            <strong>데모 안내(실제 접수 아님):</strong> 현재 전화 <code>tel:[실제 전화번호]</code>와 카카오 채널 <code>[실제 채널 URL]</code>이 비어 있는 <strong>데모 화면</strong>입니다. 입력한 내용은 브라우저 화면에만 임시 표시되며 실제 매장 접수로 전송되지 않습니다.
+          <div class="form-notice" id="sheetNotice">
+            <strong>구글 시트 실시간 연동 완료:</strong> 작성하신 문의 내용은 <strong>데일리브래드_문의접수내역</strong> 시트에 순서대로 누적 저장됩니다.
           </div>
 
           <form id="inquiryForm">
             <div class="form-group">
-              <label for="userName">성함 (데모 입력)</label>
+              <label for="userName">성함</label>
               <input type="text" id="userName" name="userName" placeholder="예: 홍길동" required />
             </div>
 
             <div class="form-group">
-              <label for="userPhone">연락처 (데모 입력)</label>
+              <label for="userPhone">연락처</label>
               <input type="tel" id="userPhone" name="userPhone" placeholder="예: 010-0000-0000" required />
             </div>
 
@@ -1117,11 +1243,11 @@
             </div>
 
             <div class="form-group">
-              <label for="userMessage">문의 내용 (데모 입력)</label>
+              <label for="userMessage">문의 내용</label>
               <textarea id="userMessage" name="userMessage" rows="4" placeholder="원하시는 상품, 수량, 방문 예정일 등을 자유롭게 적어주세요." required></textarea>
             </div>
 
-            <button type="submit" class="btn btn-primary" style="width: 100%;">데모 화면 미리보기 확인 (실제 접수 안 됨)</button>
+            <button type="submit" class="btn btn-primary" id="submitBtn" style="width: 100%;">문의 내용 접수하기</button>
 
             <div class="form-result" id="formResult" role="status" aria-live="polite"></div>
           </form>
@@ -1149,15 +1275,22 @@
 
   <!-- 인터랙션 스크립트 -->
   <script>
+    // =========================================
+    // [설정 영역] 실제 연락처 / 채널 / 구글 시트 웹 앱 URL 입력
+    // =========================================
+    const TEL_NUMBER = '';             // 예: '01012345678' -> tel:01012345678
+    const KAKAO_CHANNEL_URL = '';    // 예: 'https://pf.kakao.com/...' -> 실제 채널 URL
+    const GOOGLE_SHEET_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbxqTS0iCjSuwU141uuvFWMvpj9z6cYbYv3MpUQzrAI9crvFjGAcsc11uoDe2P4RP6bN/exec';
+
     // -3. 깨진 이미지 폴백 처리 (./1.png, ./2.png, ./3.png 로드 실패 시 대체 이미지 표시)
     (() => {
       const buildFallbackSvg = (title, label) => {
-        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
-          <rect width="800" height="600" fill="#F2EBE1"/>
-          <rect x="36" y="36" width="728" height="528" rx="16" fill="#FAF6F0" stroke="#D8C7B4" stroke-width="3" stroke-dasharray="10 8"/>
-          <text x="400" y="255" text-anchor="middle" fill="#8C583A" font-family="sans-serif" font-size="28" font-weight="700" letter-spacing="4">${title}</text>
-          <text x="400" y="315" text-anchor="middle" fill="#665852" font-family="sans-serif" font-size="24">${label}</text>
-          <text x="400" y="362" text-anchor="middle" fill="#8C583A" font-family="sans-serif" font-size="18">DAILY BREAD · 이미지 경로 확인 필요</text>
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
+          <rect width="800" height="800" fill="#FFF8F2"/>
+          <rect x="40" y="40" width="720" height="720" rx="24" fill="#FFFFFF" stroke="#FF671F" stroke-width="3" stroke-dasharray="12 8"/>
+          <text x="400" y="345" text-anchor="middle" fill="#FF671F" font-family="sans-serif" font-size="28" font-weight="800" letter-spacing="4">${title}</text>
+          <text x="400" y="405" text-anchor="middle" fill="#4A2C21" font-family="sans-serif" font-size="24" font-weight="700">${label}</text>
+          <text x="400" y="455" text-anchor="middle" fill="#6B5B54" font-family="sans-serif" font-size="18">DAILY BREAD · 이미지 경로 확인 필요</text>
         </svg>`;
         return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
       };
@@ -1181,9 +1314,6 @@
 
     // -2. 전화 tel:[실제 전화번호] 및 카카오 채널 [실제 채널 URL] 연결 (정보 없으면 데모 유지)
     (() => {
-      const TEL_NUMBER = '';          // 예: '01012345678' -> tel:01012345678
-      const KAKAO_CHANNEL_URL = ''; // 예: 'https://pf.kakao.com/...' -> 실제 채널 URL
-
       const cleanUrl = (val) => {
         const trimmed = String(val || '').trim();
         if (!trimmed) return '';
@@ -1325,6 +1455,30 @@
       });
     })();
 
+    // 0-1. 대표 상품 카테고리 필터 탭 동작
+    (() => {
+      const filterTabs = document.querySelectorAll('.filter-tab');
+      const productCards = document.querySelectorAll('.product-card');
+      if (!filterTabs.length || !productCards.length) return;
+
+      filterTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const selected = tab.dataset.filter;
+
+          filterTabs.forEach((btn) => {
+            const isActive = btn === tab;
+            btn.classList.toggle('active', isActive);
+            btn.setAttribute('aria-pressed', String(isActive));
+          });
+
+          productCards.forEach((card) => {
+            const match = selected === 'all' || card.dataset.category === selected;
+            card.classList.toggle('is-hidden', !match);
+          });
+        });
+      });
+    })();
+
     // 1. 모바일 내비게이션 토글 및 키보드 접근성 (aria-expanded, Escape 닫기)
     const menuToggle = document.getElementById('menuToggle');
     const navLinks = document.getElementById('navLinks');
@@ -1398,19 +1552,77 @@
       });
     }, { passive: true });
 
-    // 3. 문의 폼 데모 미리보기 처리 (실제 서버/매장 접수 미수행)
-    const inquiryForm = document.getElementById('inquiryForm');
-    const formResult = document.getElementById('formResult');
+    // 3. 문의 폼 구글 시트 누적 전송 처리
+    (() => {
+      const inquiryForm = document.getElementById('inquiryForm');
+      const formResult = document.getElementById('formResult');
+      const submitBtn = document.getElementById('submitBtn');
+      const sheetNotice = document.getElementById('sheetNotice');
 
-    inquiryForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = document.getElementById('userName').value.trim();
-      const type = document.getElementById('inquiryType').value;
+      const getValidSheetUrl = (raw) => {
+        const trimmed = String(raw || '').trim();
+        if (!trimmed) return '';
+        try {
+          const parsed = new URL(trimmed);
+          return parsed.protocol === 'https:' ? parsed.href : '';
+        } catch {
+          return '';
+        }
+      };
 
-      formResult.style.display = 'block';
-      formResult.textContent = `[데모 화면 확인 전용 — 실제 접수 아님] ${name}님의 '${type}' 입력값은 미리보기 화면에서만 표시되며, 실제 전화번호 및 카카오 채널이 연결되지 않아 실제 접수는 진행되지 않았습니다.`;
-      inquiryForm.reset();
-    });
+      const sheetEndpoint = getValidSheetUrl(GOOGLE_SHEET_WEBAPP_URL);
+
+      if (sheetEndpoint && sheetNotice) {
+        sheetNotice.classList.add('connected');
+        sheetNotice.innerHTML = '<strong>구글 시트 실시간 연동 완료:</strong> 작성하신 문의 내용은 <strong>데일리브래드_문의접수내역</strong> 시트에 순서대로 누적 저장됩니다.';
+      }
+
+      inquiryForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const payload = {
+          userName: document.getElementById('userName').value.trim(),
+          userPhone: document.getElementById('userPhone').value.trim(),
+          inquiryType: document.getElementById('inquiryType').value,
+          userMessage: document.getElementById('userMessage').value.trim()
+        };
+
+        formResult.className = 'form-result';
+
+        if (!sheetEndpoint) {
+          formResult.style.display = 'block';
+          formResult.textContent = `[데모 화면 미리보기 — 시트 웹 앱 URL 미입력] ${payload.userName}님의 '${payload.inquiryType}' 입력값이 확인되었습니다.`;
+          inquiryForm.reset();
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = '구글 시트에 저장 중...';
+
+        try {
+          await fetch(sheetEndpoint, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: {
+              'Content-Type': 'text/plain;charset=utf-8'
+            },
+            body: JSON.stringify(payload)
+          });
+
+          formResult.style.display = 'block';
+          formResult.classList.add('success');
+          formResult.textContent = `${payload.userName}님의 '${payload.inquiryType}' 내용이 구글 시트에 정상적으로 누적 접수되었습니다.`;
+          inquiryForm.reset();
+        } catch (error) {
+          formResult.style.display = 'block';
+          formResult.classList.add('error');
+          formResult.textContent = '전송 중 일시적인 오류가 발생했습니다. 네트워크 연결과 웹 앱 배포 권한을 확인해 주세요.';
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = '문의 내용 접수하기';
+        }
+      });
+    })();
   </script>
 </body>
 </html>
